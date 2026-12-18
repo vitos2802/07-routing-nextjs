@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { dehydrate, QueryClient } from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
 import NoteDetailsClient from "./NoteDetails.client";
+import { Note } from "@/types/note";
 
 export default function NoteDetailsPage({
   params,
@@ -23,14 +24,10 @@ async function NoteDetailsData({
   const { id } = await params;
   const queryClient = new QueryClient();
 
-  await queryClient.prefetchQuery({
+  await queryClient.query<Note>({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
   });
 
-  return (
-    <NoteDetailsClient
-      dehydratedState={dehydrate(queryClient)}
-    />
-  );
+  return <NoteDetailsClient dehydratedState={dehydrate(queryClient)} />;
 }

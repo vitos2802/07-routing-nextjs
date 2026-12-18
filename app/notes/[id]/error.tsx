@@ -2,7 +2,6 @@
 
 interface NoteDetailsErrorProps {
   error: Error;
-  retry: () => void;
 }
 
 export default function NoteDetailsError({ error }: NoteDetailsErrorProps) {

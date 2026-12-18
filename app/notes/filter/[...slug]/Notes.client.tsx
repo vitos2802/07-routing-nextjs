@@ -12,7 +12,11 @@ import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import SearchBox from "@/components/SearchBox/SearchBox";
 
-function NotesContent() {
+type NotesClientProps = {
+  tag: string;
+};
+
+function NotesContent({ tag }: NotesClientProps) {
   const [query, setQuery] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [page, setPage] = useState(1);
@@ -24,8 +28,8 @@ function NotesContent() {
   }, 500);
 
   const { data, isSuccess } = useQuery({
-    queryKey: ["notes", query, page],
-    queryFn: () => fetchNotes({ search: query, page }),
+    queryKey: ["notes", query, page, tag],
+    queryFn: () => fetchNotes({ search: query, page, tag }),
     placeholderData: keepPreviousData,
     throwOnError: true,
     refetchOnMount: false,
@@ -73,6 +77,6 @@ function NotesContent() {
   );
 }
 
-export default function NotesClient() {
-  return <NotesContent />;
+export default function NotesClient({ tag }: NotesClientProps) {
+  return <NotesContent tag={tag} />;
 }
