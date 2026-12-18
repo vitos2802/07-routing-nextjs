@@ -24,7 +24,7 @@ async function NoteDetailsData({
   const { id } = await params;
   const queryClient = new QueryClient();
 
-  await queryClient.query<Note>({
+  await queryClient.prefetchQuery<Note>({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
   });

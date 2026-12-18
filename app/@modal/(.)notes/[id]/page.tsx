@@ -3,7 +3,6 @@ import { dehydrate, QueryClient } from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
 import { Note } from "@/types/note";
 import NotePreviewClient from "./NotePreview.client";
-import Modal from "@/components/Modal/Modal";
 
 export default function NotePreview({
   params,
@@ -25,14 +24,12 @@ async function NotePreviewData({
   const { id } = await params;
   const queryClient = new QueryClient();
 
-  await queryClient.query<Note>({
+  await queryClient.prefetchQuery<Note>({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
   });
 
   return (
-    <Modal>
       <NotePreviewClient dehydratedState={dehydrate(queryClient)} />
-    </Modal>
   );
 }
