@@ -1,5 +1,9 @@
 import { Suspense } from "react";
-import { dehydrate, QueryClient } from "@tanstack/react-query";
+import {
+  dehydrate,
+  QueryClient,
+  HydrationBoundary,
+} from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
 import { Note } from "@/types/note";
 import NotePreviewClient from "./NotePreview.client";
@@ -30,6 +34,8 @@ async function NotePreviewData({
   });
 
   return (
-      <NotePreviewClient dehydratedState={dehydrate(queryClient)} />
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <NotePreviewClient />
+    </HydrationBoundary>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import { HydrationBoundary, useQuery } from "@tanstack/react-query";
-import { type DehydratedState } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { fetchNoteById } from "@/lib/api";
 import Modal from "@/components/Modal/Modal";
@@ -54,14 +53,6 @@ function NotePreviewContent() {
   );
 }
 
-export default function NotePreviewClient({
-  dehydratedState,
-}: {
-  dehydratedState: DehydratedState;
-}) {
-  return (
-    <HydrationBoundary state={dehydratedState}>
-      <NotePreviewContent />
-    </HydrationBoundary>
-  );
+export default function NotePreviewClient() {
+  return <NotePreviewContent />;
 }
