@@ -24,7 +24,7 @@ async function NotesData({ params }: NotesPageProps) {
   const tag = slug[0] === "all" ? "" : slug[0];
   const queryClient = new QueryClient();
 
-  await queryClient.query({
+  await queryClient.prefetchQuery({
     queryKey: ["notes", "", 1, tag],
     queryFn: () => fetchNotes({ page: 1, tag }),
   });
